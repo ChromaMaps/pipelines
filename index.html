@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipelines · Alberta pipeline map</title>
+<meta name="description" content="Search, trace and measure Alberta pipelines from public Alberta Energy Regulator data.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="src/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <header>
+      <div class="ttl">
+        <h1>Pipelines</h1>
+        <div class="sub" id="subtitle">Alberta · AER public data</div>
+      </div>
+      <button class="iconbtn" id="themeBtn" title="Light / dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </header>
+
+    <section class="pane on" id="pane-map" style="padding-top:2px">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Licence, LSD, lat/long or operator" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn ghost gdbtn" id="gdBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><path d="M8 13h8l-1.5 7h-5z"/><path d="M4 21h16"/></svg>Ground disturbance check</button>
+      <div id="results"></div>
+      <div id="chips"></div>
+      <div id="hits"></div>
+
+      <h2>Basemap</h2>
+      <div class="seg" id="basemaps"></div>
+
+      <h2>Filters</h2>
+      <label class="fl" for="opf">Operator</label>
+      <div class="opf"><input id="opf" placeholder="All operators (type part of a name)" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false"><button id="opfClear" title="Show all operators" style="display:none">×</button><div id="opMenu" class="opmenu" role="listbox"></div></div>
+      <label class="fl" for="sub">Substance</label>
+      <select id="sub"><option value="">All substances</option></select>
+      <details id="stDetails"><summary>Segment status <span id="stSummary" class="muted"></span></summary><div id="statuses"></div></details>
+
+      <h2>Your layers</h2>
+      <div id="layerList"></div>
+      <div style="margin-top:8px"><button class="btn ghost sm" id="layerImport">Import KML / KMZ…</button><input type="file" id="layerFile" accept=".kml,.kmz" multiple hidden></div>
+
+      <details id="dataDetails"><summary>Data <span id="dataSummary" class="muted"></span></summary>
+      <div class="card" id="diag">Not loaded yet.</div>
+      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px"><button class="btn ghost sm" id="namesExport" title="Back up your pipeline names">Export names</button><button class="btn ghost sm" id="namesImport">Import names</button><input type="file" id="namesFile" accept=".csv,.txt" hidden></div>
+      </details>
+
+      <div class="note">Screening tool only. AER pipeline geometry and the LSD positions shown here are approximate and are not a field locate. Before any ground disturbance, search 30 m beyond your work area and submit a locate request to Utility Safety Partners (Alberta One-Call): <a href="https://utilitysafety.ca/wheres-the-line/submit-a-locate-request/" target="_blank" rel="noopener">utilitysafety.ca</a> · 1-800-242-3447.<br>Pipeline and facility data: Alberta Energy Regulator (AER). Free, non-commercial use. Federally regulated and low-pressure lines are not included.</div>
+    </section>
+
+  </aside>
+  <div id="map">
+    <div id="loader"><div id="loaderMsg">Starting…</div><div class="bar"><div id="loaderBar"></div></div></div>
+    <div id="hint" style="display:none"></div>
+    <div id="coords">Move over the map</div>
+    <div id="kpread" style="display:none"></div>
+  </div>
+</div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/pmtiles.js"></script>
+<script src="src/data-source.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
